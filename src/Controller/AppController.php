@@ -23,13 +23,13 @@ class AppController
 
     public function run(): void
     {
+        $response = [];
+        $message = null;
+
         if ($this->request->isPost()) {
             $url = $this->request->postParam('urls');
             $response = $this->httpStatusChecker->codeStatus($url) ?? null;
             $message = $this->httpStatusChecker->message ?? null;
-        } else {
-            $response = [];
-            $message = null;
         }
 
         $this->view->render([
